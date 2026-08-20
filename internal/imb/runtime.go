@@ -10,6 +10,8 @@ import (
 	"path/filepath"
 	"strings"
 	"time"
+
+	"example.com/mailroom/internal/util/ctxwait"
 )
 
 var ErrMailClass = errors.New("mail class denied")
@@ -61,11 +63,7 @@ func WrapClassDenied(op, class string) error {
 }
 
 func WaitInduction(ctx context.Context, d time.Duration) error {
-	if d <= 0 {
-		return ctx.Err()
-	}
-	time.Sleep(d)
-	return ctx.Err()
+	return ctxwait.Until(ctx, d)
 }
 
 func DumpTrayList(path, body string) error {
